@@ -8,7 +8,6 @@
 local M = {
     terminal     = "kitty",
     browser      = "vivaldi",
-    file_manager = "nemo",
 }
 
 -------------------------------
