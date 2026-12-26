@@ -65,8 +65,10 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Screenshots
-hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(
-    "hyprshot --freeze --mode=region --raw --clipboard-only | satty -f - --copy-command 'wl-copy'"))
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("dms screenshot draw --no-file"))
+-- Old satty workflow, in case the Dux markup editor disappoints:
+-- hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(
+--     "hyprshot --freeze --mode=region --raw --clipboard-only | satty -f - --copy-command 'wl-copy'"))
 
 -- Launch work/play session
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/session-launcher.sh"))
