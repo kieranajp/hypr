@@ -70,6 +70,9 @@ hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("dms screenshot draw --no-file"))
 -- hl.bind(mainMod .. " + S", hl.dsp.exec_cmd(
 --     "hyprshot --freeze --mode=region --raw --clipboard-only | satty -f - --copy-command 'wl-copy'"))
 
+-- Screen recording: toggle start/stop (Dux screenRecorder plugin, needs gpu-screen-recorder)
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("dms ipc call screenRecorder toggleRecording"))
+
 -- Launch work/play session
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/session-launcher.sh"))
 
