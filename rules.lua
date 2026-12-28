@@ -111,3 +111,30 @@ hl.window_rule({
 
     workspace = "special:music silent",
 })
+
+-- Android emulator on workspace 7, floating so it keeps its phone shape
+hl.window_rule({
+    name  = "android-emulator-ws7",
+    match = { class = "^(Emulator|emulator|qemu-system-.*)$" },
+
+    workspace = "7 silent",
+    float     = true,
+})
+
+-- ...and give the phone a sane size. This can't be a `size` rule: the phone and
+-- its toolbar both open titled "Emulator", so the toolbar would match too. The
+-- phone gets its real title just after opening. The toolbar follows it around.
+local sized_emulators = {}
+hl.on("window.title", function(w)
+    if w.class ~= "Emulator" or not w.title:find("^Android Emulator %- ") then return end
+    if sized_emulators[w.address] or not w.monitor then return end
+    sized_emulators[w.address] = true
+
+    local h      = math.floor(w.monitor.height / w.monitor.scale * 0.85)
+    local target = "address:" .. w.address
+    hl.dispatch(hl.dsp.window.resize({ x = math.floor(h * 0.446), y = h, window = target }))
+    hl.dispatch(hl.dsp.window.center({ window = target }))
+end)
+hl.on("window.destroy", function(w)
+    if w then sized_emulators[w.address] = nil end
+end)
