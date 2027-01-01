@@ -27,6 +27,6 @@ hl.env("GDK_SCALE", "2")
 hl.env("QT_ENABLE_HIGHDPI_SCALING", "1")
 hl.env("GTK_THEME", "catppuccin-macchiato-teal-standard+default:dark")
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
-hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/ssh-agent.socket")
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/gcr/ssh")
 
 return M
