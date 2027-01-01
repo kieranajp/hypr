@@ -4,9 +4,11 @@
 
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 
--- HDR toggle. session-launcher.sh rewrites this line, so keep it exactly as
--- `local hdr = false` / `local hdr = true` on one line.
-local hdr = true
+-- HDR is on when this file exists. session-launcher.sh creates and removes it;
+-- it lives outside the repo so toggling doesn't dirty the tree.
+local flag = io.open((os.getenv("XDG_STATE_HOME") or os.getenv("HOME") .. "/.local/state") .. "/hypr/hdr")
+local hdr = flag ~= nil
+if flag then flag:close() end
 
 hl.monitor({
     output        = "DP-3",

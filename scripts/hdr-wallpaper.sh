@@ -1,12 +1,12 @@
 #!/bin/bash
-# Match the DP-3 wallpaper to the HDR switch in monitors.lua. With HDR on, if
+# Match the DP-3 wallpaper to the HDR switch (see monitors.lua). With HDR on, if
 # DMS is showing <name>-SDR.png and <name>-HDR-PQ.png exists next to it, draw
 # the HDR one on top. DMS itself is left alone. See tools/hdr-wallpaper.
 output=DP-3
 bin="$HOME/.local/bin/hdr-wallpaper"
 
 pkill -x hdr-wallpaper
-grep -q '^local hdr = true' "$HOME/.config/hypr/monitors.lua" || exit 0
+[ -e "${XDG_STATE_HOME:-$HOME/.local/state}/hypr/hdr" ] || exit 0
 
 [ -x "$bin" ] || (cd "$HOME/.config/hypr/tools/hdr-wallpaper" && go build -o "$bin" .) || exit 1
 

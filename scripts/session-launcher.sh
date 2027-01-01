@@ -1,5 +1,5 @@
 #!/bin/bash
-conf="$HOME/.config/hypr/monitors.lua"
+hdr_flag="${XDG_STATE_HOME:-$HOME/.local/state}/hypr/hdr" # read by monitors.lua
 
 choice=$(printf "Work\nPlay\nHDR On\nHDR Off\nFix HDMI" | dms dmenu -p "Session")
 
@@ -10,12 +10,12 @@ case "$choice" in
         ;;
     Play) steam & discord & ;;
     "HDR On")
-        sed -i -E 's/^local hdr = .*/local hdr = true/' "$conf"
+        mkdir -p "${hdr_flag%/*}" && touch "$hdr_flag"
         hyprctl reload >/dev/null
         ~/.config/hypr/scripts/hdr-wallpaper.sh
         ;;
     "HDR Off")
-        sed -i -E 's/^local hdr = .*/local hdr = false/' "$conf"
+        rm -f "$hdr_flag"
         hyprctl reload >/dev/null
         ~/.config/hypr/scripts/hdr-wallpaper.sh
         ;;
