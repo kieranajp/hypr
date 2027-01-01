@@ -6,7 +6,7 @@
 
 -- HDR toggle. session-launcher.sh rewrites this line, so keep it exactly as
 -- `local hdr = false` / `local hdr = true` on one line.
-local hdr = false
+local hdr = true
 
 hl.monitor({
     output        = "DP-3",
@@ -32,7 +32,7 @@ hl.config({
     },
 
     render = {
-        direct_scanout    = 1,
+        direct_scanout    = 2,
         cm_auto_hdr       = 1,
         send_content_type = true,
     },
