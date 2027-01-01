@@ -15,6 +15,7 @@ hl.on("hyprland.start", function()
         hl.exec_cmd(cmd)
     end
     hl.exec_cmd("hypridle")
+    hl.exec_cmd("~/.config/hypr/scripts/hdr-wallpaper.sh") -- no-op unless HDR is on
     hl.exec_cmd("music-assistant-companion") -- lands on special:music, see rules.lua
     hl.exec_cmd("systemctl --user start graphical-session.target")
     hl.exec_cmd("liquidctl --match Kraken set lcd screen orientation 270 && liquidctl --match Kraken set lcd screen liquid")

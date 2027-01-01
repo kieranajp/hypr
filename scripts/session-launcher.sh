@@ -12,10 +12,12 @@ case "$choice" in
     "HDR On")
         sed -i -E 's/^local hdr = .*/local hdr = true/' "$conf"
         hyprctl reload >/dev/null
+        ~/.config/hypr/scripts/hdr-wallpaper.sh
         ;;
     "HDR Off")
         sed -i -E 's/^local hdr = .*/local hdr = false/' "$conf"
         hyprctl reload >/dev/null
+        ~/.config/hypr/scripts/hdr-wallpaper.sh
         ;;
     "Fix HDMI")
         ~/.config/hypr/scripts/fix-hdmi.sh
